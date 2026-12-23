@@ -18,12 +18,14 @@ Aplicación web desarrollada en Laravel para registrar y consultar las opiniones
 La aplicación cuenta con dos pantallas principales:
 
 **Formulario de registro**
+
 - Permite registrar la opinión de un cliente.
 - Captura la información relacionada con su satisfacción.
 - Valida los datos antes de almacenarlos.
 - Guarda la información en la base de datos.
 
 **Listado de reseñas**
+
 - Muestra las reseñas registradas.
 - Permite consultar las opiniones almacenadas.
 
@@ -44,6 +46,7 @@ git clone https://github.com/TU-USUARIO/satisfaccion-clientes.git
 
 cd satisfaccion-clientes
 ```
+
 4.2 Instalar dependencias
 
 ```bash
@@ -106,8 +109,6 @@ La validación en el frontend permite ofrecer una mejor experiencia al usuario y
 Sin embargo, no es suficiente porque las validaciones del navegador pueden modificarse o evitarse. Por eso, la validación en el backend es necesaria para proteger la aplicación y garantizar que solamente se almacenen datos válidos.
 
 ### ¿Qué parte te costó más trabajo y cómo la resolviste?
-
-
 
 ### ¿Qué herramientas de IA usaste y para qué?
 
