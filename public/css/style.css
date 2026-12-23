@@ -7,9 +7,10 @@ html{
 }
 
 .container{
-  border-radius: 5px;
+  border-radius: 0px 5px 5px 5px;
   background-color: #f2f2f2;
   padding: 20px;
+  margin: 0px 20px 0px 20px;
 }
 
 label{
@@ -18,7 +19,6 @@ label{
   padding: 12px 12px 12px 0;
   display: inline-block;
   font-family: verdana;
-  font-weight: bold;
 
 }
 
@@ -129,6 +129,65 @@ color: #ffb400;
 /***********************************************************Comentarios****************************************************/
 .comment-box textarea {
   font-family: verdana;
+}
+
+/***********************************************************Pantallas****************************************************/
+ul,ol {
+  list-style: none;
+}
+
+.tab{
+  width:100%;
+  max-width: 670px;
+  border: 1px solid #ccc;
+  margin: 50px auto 0 auto;
+  padding: 0px;
+
+  ul {
+    display:flex;
+    flex-wrap:wrap;
+    margin: 0 0 0 20px;;
+    padding:0px;
+    gap: 10px;
+  }
+
+  ul li button {
+    border:none;
+    padding: 15px 30px;
+    color: #fff;
+    background-color: #a3a3a3;
+    border-radius: 5px 5px 0 0;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+  }
+
+  ul li button:hover {
+    cursor: pointer;
+  }
+
+  ul li button[data-active="false"]:hover {
+    text-decoration: underline;
+    background-color: #c4c4c4;
+  }
+
+   ul li button[data-active="true"] {
+    text-decoration: #454545;
+    background-color: #c4c4c4;
+  }
+
+  .tabs-content section{
+    color: var(--text-color);
+    border-radius: 8px;
+  }
+
+  .tabs-content section[data-active="true"] {
+    background-color: var(--tab-background-color);
+    /*padding: 15px;*/
+  }
+
+  .tabs-content section[data-active="false"] {
+    display: none;
+  }
+  
 }
 
 /***************************************************************Inicio del Modal*********************************************************************/

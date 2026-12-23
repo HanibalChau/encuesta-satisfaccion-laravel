@@ -9,8 +9,9 @@ class task extends Model
     //
     protected $fillable=[
         'nombre',
-	'mail',
-	'calificacion',
-	'comentarios'
+        'mail',
+        'calificacion',
+        'comentarios',
+        'codigo_kiwi'
     ];
 }

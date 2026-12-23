@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\task;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreEncuestaRequest;
 
 class TaskController extends Controller
 {
@@ -28,11 +29,19 @@ class TaskController extends Controller
      */
     public function store(Request $request)
     {
-        //
-	//dd($request->all());
-        $task=$request->all();
-	Task::create($task);
-	return redirect('/');
+        //dd($request->all());
+        // Obtener únicamente los datos validados
+        //$datos = $request->validate();
+        $datos=$request->all();
+        // Guardar los datos en MySQL
+        //Task::create($datos);
+        task::create($datos);
+        return redirect('/');
+
+       /*  return redirect()->back()->with(
+            'success',
+            '¡Gracias por responder nuestra encuesta!'
+        );  */
     }
 
     /**
