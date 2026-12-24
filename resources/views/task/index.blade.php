@@ -20,8 +20,11 @@
           </li>
       </ul>
       <div class="tabs-content">
+
+        <!-- Primera sección, formulario -->
         <section data-tab="first-tab" data-active="true">        
           <div class = "container">
+            <h3>Encuesta de Satisfacción</h3>
             <form action="{{ url('/') }}" method="post">
               @csrf
 
@@ -31,7 +34,7 @@
                   <label for = "nombre">Nombre </label>
                 </div>
                 <div class = "col-75">
-                  <input type = "text" id= "nombre" name="nombre" required maxlength="255">
+                  <input type = "text" id= "nombre" name="nombre" required minlength="3" maxlength="255">
                 </div>
               </div>
 
@@ -41,7 +44,7 @@
                   <label for = "mail" >Correo</label>
                 </div>
                 <div class = "col-75">
-                  <input type="email" id="mail" name="mail" required maxlength="255">
+                  <input type="email" id="mail" name="mail" required minlength="5" maxlength="255">
                 </div>
               </div>
 
@@ -85,14 +88,27 @@
               <br>
               <div class = "row">
                 <div class = "col-75">
-                  <button name="enviar" type="submit">Enviar</button>
+                  <button name="enviar" type="submit" id="test">Enviar</button>
                 </div>
               </div>  
             </form>
-            <p id="tranquilizador"></p>
-            <p id="aviso"></p>
+            
+            <!-- Modal -->
+            <div class="modal-content">
+              <dialog id="modal">
+                  <div class="modal-header">
+                    <h2>¡Envío exitoso!</h2>
+                  </div>
+                  <div class="modal-body">
+                    <p class="status">{{ session('status') }} </p>
+                    <button class="cerrarModal" id="cerrarModal">Cerrar</button>
+                  </div>
+              </dialog>
+            </div>
           </div>
         </section>
+
+        <!-- Segunda sección, listado de reseñas -->
         <section data-tab="second-tab" data-active="false">
           <div class = "container">
             <h3>Second Section Title</h3>
@@ -104,24 +120,25 @@
         </section>
       </div>
     </div>
-    <!-- ***********************************************Inicio del modal***************************************-->
-    <!-- The Modal -->
-    <div id="myModal" class="modal">
-    
-      <!-- Modal content -->
-      <div class="modal-content">
-        <div class="modal-header">
-          <span class="close">&times;</span>
-          <h2>Universidad Panamericana</h2>
-        </div>
-        <div class="modal-body">
-          <p id="numeroDeDias">Se te agendaron: </p>
-        </div>
-        <div class="modal-footer">
-          <h3>RRHH a tu servicio</h3>
-        </div>
-      </div>
-   
-    </div>
+
+    @if(session('status'))
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('modal');
+            const btnCerrar = document.getElementById('cerrarModal');
+
+            modal.showModal();
+            btnCerrar.addEventListener('click', () => {
+                modal.close();
+            });
+            modal.addEventListener('click', function (e) {
+              if (e.target === modal) {
+                modal.close();
+              }
+            });
+        });
+      </script>
+    @endif
+
   </body>
 </html>

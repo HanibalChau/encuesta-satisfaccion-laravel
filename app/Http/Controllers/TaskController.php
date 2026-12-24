@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\task;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreEncuestaRequest;
+use Illuminate\Validation\ValidationException;
 
 class TaskController extends Controller
 {
@@ -31,17 +32,19 @@ class TaskController extends Controller
     {
         //dd($request->all());
         // Obtener únicamente los datos validados
-        //$datos = $request->validate();
-        $datos=$request->all();
-        // Guardar los datos en MySQL
-        //Task::create($datos);
-        task::create($datos);
-        return redirect('/');
+        $validated = $request->validate([
+            'nombre' => ['required','string','max:255'],
+            'mail' => ['required','email','max:255'],
+            'calificacion' => ['required','integer','min:1','max:5'],
+            'comentarios' => ['nullable','string','max:500'],
+        ]);
 
-       /*  return redirect()->back()->with(
-            'success',
-            '¡Gracias por responder nuestra encuesta!'
-        );  */
+        // Guardar los datos en MySQL
+        task::create($validated);
+
+        //Enviar un mensaje de éxito al usuario
+        return redirect('/')
+            ->with('status', 'Gracias por compartirnos tu opinión!');
     }
 
     /**
@@ -75,4 +78,6 @@ class TaskController extends Controller
     {
         //
     }
+
+
 }

@@ -55,10 +55,6 @@ button[type='submit'] {
     width: 75%;
     margin-top: 6px;
 }
-.col-90 {
-    float: right;
-    margin-top: 10px;
-}
 
 .row:after {
     content: '';
@@ -69,7 +65,6 @@ button[type='submit'] {
 @media screen and (max-width: 1200px) {
     .col-25,
     .col-75,
-    .col-90,
     .col-25-calificacion,
     .col-75-estrellas,
     input[type='submit'],
@@ -99,13 +94,10 @@ button[type='submit'] {
 .col-25-calificacion {
     float: left;
     width: 25%;
-    /*display: flex;*/
-    /*align-items: center;*/
 }
 
 .col-75-estrellas {
     display: flex;
-    /*align-items: center;*/
     justify-content: left;
     flex-direction: row-reverse;
     gap: 8px;
@@ -202,27 +194,18 @@ ol {
 
 /***************************************************************Inicio del Modal*********************************************************************/
 /* The Modal (background) */
-.modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    padding-top: 100px; /* Location of the box */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0, 0, 0); /* Fallback color */
-    background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+dialog {
+    border: 1px solid #f2f2f2;
+    border-radius: 0px 5px 5px 5px;
 }
 
 /* Modal Content */
 .modal-content {
     position: relative;
     background-color: #fefefe;
-    margin: auto;
+    margin: 15% auto;
     padding: 0;
-    border: 1px solid #888;
+    border: 1px solid #f2f2f2;
     width: 80%;
     box-shadow:
         0 4px 8px 0 rgba(0, 0, 0, 0.2),
@@ -257,15 +240,14 @@ ol {
 }
 
 /* The Close Button */
-.close {
+.cerrarModal {
     color: white;
     float: right;
-    font-size: 28px;
-    font-weight: bold;
+    font-family: verdana;
 }
 
-.close:hover,
-.close:focus {
+.cerrarModal:hover,
+.cerrarModal:focus {
     color: #000;
     text-decoration: none;
     cursor: pointer;
@@ -281,20 +263,8 @@ ol {
     padding: 2px 16px;
 }
 
-.modal-footer {
-    padding: 2px 16px;
-    background-color: #5ab300;
-    color: white;
-}
-
-#numeroDeDias {
-    text-align: center;
-    font-family: verdana;
-    font-size: 120%;
-}
-
 h2,
-h3 {
+h3,.status {
     text-align: center;
     font-family: verdana;
 }
