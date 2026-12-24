@@ -13,8 +13,9 @@ class TaskController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        return view('task.index');
+    {   
+        $review['reviews'] = task::latest()->paginate(10);
+        return view('task.index', $review);
     }
 
     /**

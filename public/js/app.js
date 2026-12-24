@@ -5,8 +5,6 @@ const dataTabFunction = (e) => {
     const buttons = document.querySelectorAll('button[data-tab]');
     const sections = document.querySelectorAll('section[data-tab]');
 
-    //3console.log(buttons);
-    //3console.log(sections);
     //Recorrer los botones y les quitamos el atributo data-active
     buttons.forEach((button) => {
         button.setAttribute('data-active', 'false');
@@ -35,6 +33,3 @@ document.addEventListener('click', (event) => {
         dataTabFunction(event);
     }
 });
-
-
-

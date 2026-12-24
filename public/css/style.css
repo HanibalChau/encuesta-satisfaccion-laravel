@@ -20,7 +20,7 @@ label {
     left: 10px;
     padding: 12px 12px 12px 0;
     display: inline-block;
-    font-family: verdana;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 input[type='text'],
@@ -41,7 +41,7 @@ button[type='submit'] {
     border-radius: 4px;
     cursor: pointer;
     float: right;
-    font-family: verdana;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .col-25 {
@@ -73,13 +73,6 @@ button[type='submit'] {
         width: 100%;
         margin-top: 6px;
     }
-}
-
-#tranquilizador,
-#aviso {
-    text-align: center;
-    font-family: verdana;
-    font-size: 120%;
 }
 
 /**********************************************************Rating de estrellas************************************/
@@ -130,7 +123,7 @@ button[type='submit'] {
 
 /***********************************************************Comentarios****************************************************/
 .comment-box textarea {
-    font-family: verdana;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 /***********************************************************Pantallas****************************************************/
@@ -141,7 +134,7 @@ ol {
 
 .tab {
     width: 100%;
-    max-width: 670px;
+    max-width: 1100px;
     border: 1px solid #ccc;
     margin: 50px auto 0 auto;
     padding: 0px;
@@ -193,14 +186,12 @@ ol {
 }
 
 /***************************************************************Inicio del Modal*********************************************************************/
-/* The Modal (background) */
 dialog {
-    border: 1px solid #f2f2f2;
-    border-radius: 0px 5px 5px 5px;
+    border: 1px solid #ccc;
 }
-
 /* Modal Content */
 .modal-content {
+    display: none;
     position: relative;
     background-color: #fefefe;
     margin: 15% auto;
@@ -241,14 +232,18 @@ dialog {
 
 /* The Close Button */
 .cerrarModal {
+    background-color: #5ab300;
     color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
     float: right;
-    font-family: verdana;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .cerrarModal:hover,
 .cerrarModal:focus {
-    color: #000;
     text-decoration: none;
     cursor: pointer;
 }
@@ -264,7 +259,43 @@ dialog {
 }
 
 h2,
-h3,.status {
+h3,
+.status {
     text-align: center;
-    font-family: verdana;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* -------------------------------------------------Estilos para la tabla-------------------------------- */
+div.tablecontainer {
+    overflow-x: auto;
+}
+
+table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+/*tr:nth-child(even){background-color: #f2f2f2;}*/
+
+td,
+th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+tr:hover {
+    background-color: #ddd;
+}
+
+th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #04aa6d;
+    color: white;
+}
+
+.calificacion {
+    text-align: center;
 }

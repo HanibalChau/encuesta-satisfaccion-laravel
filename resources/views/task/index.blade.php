@@ -105,17 +105,39 @@
                   </div>
               </dialog>
             </div>
+
           </div>
         </section>
 
         <!-- Segunda sección, listado de reseñas -->
         <section data-tab="second-tab" data-active="false">
           <div class = "container">
-            <h3>Second Section Title</h3>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse sit sapiente harum ullam voluptatem assumenda laborum temporibus labore voluptas dicta! Aperiam voluptas vel ipsa debitis, quas explicabo mollitia nostrum reprehenderit!</p>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse sit sapiente harum ullam voluptatem assumenda laborum temporibus labore voluptas dicta! Aperiam voluptas vel ipsa debitis, quas explicabo mollitia nostrum reprehenderit!</p>
-            <h3>Tittle about the second section tab</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores omnis fuga atque itaque eos eum eveniet placeat, incidunt architecto excepturi! Veritatis eligendi alias officia vero illum deleniti ullam enim eveniet?</p>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Calificación</th>
+                    <th>Comentarios</th>
+                    <th>Fecha</th>
+                    <th>Código Kiwi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach($reviews as $review)
+                    <tr>
+                      <td>{{ $review->nombre }}</td>
+                      <td>{{ $review->mail }}</td>
+                      <td class="calificacion">{{ $review->calificacion }}</td>
+                      <td>{{ $review->comentarios }}</td>
+                      <td>{{ $review->created_at }}</td>
+                      <td>{{ $review->codigo_kiwi }}</td>
+                    </tr>
+                  @endforeach
+                </tbody>
+              </table>  
+            </div>
           </div>
         </section>
       </div>
@@ -124,9 +146,11 @@
     @if(session('status'))
       <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const modalContent = document.querySelector('.modal-content');
             const modal = document.getElementById('modal');
             const btnCerrar = document.getElementById('cerrarModal');
 
+            modalContent.style.display = 'block';
             modal.showModal();
             btnCerrar.addEventListener('click', () => {
                 modal.close();
