@@ -59,6 +59,8 @@ Crear una base de datos MySQL:
 
 ```sql
 CREATE DATABASE satisfaccion_clientes;
+CREATE USER 'arnolk'@'localhost' IDENTIFIED BY 'Gdl65432';
+GRANT ALL PRIVILEGES ON encuestas_satisfaccion.* TO 'arnolk'@'localhost';
 ```
 
 Configurar las variables del archivo `.env`:
@@ -68,8 +70,8 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=satisfaccion_clientes
-DB_USERNAME=usuario
-DB_PASSWORD=contraseña
+DB_USERNAME='arnolk'
+DB_PASSWORD='Gdl65432'
 ```
 
 Sustituir el usuario y contraseña por las credenciales correspondientes.
@@ -96,26 +98,29 @@ http://127.0.0.1:8000
 
 ### ¿En qué archivos o carpetas están el Modelo, la Vista y el Controlador de tu proyecto?
 
-El modelo se encuentra en la carpeta `app/Models`.
+    El modelo se encuentra en la carpeta `app/Models`.
 
-Las vistas se encuentran en `resources/views/task`.
+    Las vistas se encuentran en `resources/views/task`.
 
-Los controladores se encuentran en `app/Http/Controllers`.
+    Los controladores se encuentran en `app/Http/Controllers`.
 
 ### ¿Por qué es importante validar en el backend aunque ya se valide en el frontend?
 
-La validación en el frontend permite ofrecer una mejor experiencia al usuario y detectar errores antes de enviar la información.
-
-Sin embargo, no es suficiente porque las validaciones del navegador pueden modificarse o evitarse. Por eso, la validación en el backend es necesaria para proteger la aplicación y garantizar que solamente se almacenen datos válidos.
+    La validación en el frontend permite restringir los datos ingresados por el usuario y encaminar a una experiencia agradable, también, detectar errores antes de enviar la información.
+    
+    Sin embargo, no es suficiente porque las validaciones del navegador pueden modificarse o evitarse. Por eso, la validación en el backend es necesaria para     proteger la aplicación y garantizar que solamente se almacenen datos válidos.
 
 ### ¿Qué parte te costó más trabajo y cómo la resolviste?
+    En la parte del modal de confirmación había quedado incorrecta su función porque lo mandaba a abrir al oprimir el botón de envío. Cambié la función para que despliegue hasta que Laravel confirma que ha insertado los registros a la tabla tasks de la base de datos encuestas_satisfaccion, primero hice esta confirmación con una variable de sesion con el mensaje de: Tu opinión se registró correctamente, gracias! declarada en el metodo store del controlador, esta declaración está despues de validar datos e ingresarlos a la base de datos. 
+    Esta solución funcionó pero dejé el script en el archivo html y lo quería pasasr a un archivo de javascript, y no lograba capturar la variable de sesión, consulté en google en modo IA cómo capturar una variable de sesión en Laravel y me dio un acercamiento con la función: document.addEventListener('DOMContentLoaded', () => {...} y con un console.log de la variable de sesión se me abrió el camino para lograr desplegar el modal con el valor de la variable mencionada.
+    Así logré capturar la comunicación de Laravel con el archivo html y separarlo a javascript.
 
 ### ¿Qué herramientas de IA usaste y para qué?
 
 Chat GPT version gratuita
+Consultas de google en modo IA
 
 ## 7. Autor
 
 Arnoldo Vladimir Cerna Lara
 
-Proyecto desarrollado como ejercicio de desarrollo web con Laravel.
