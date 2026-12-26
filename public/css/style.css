@@ -36,12 +36,18 @@ textarea {
 button[type='submit'] {
     background-color: #b30000;
     color: white;
-    padding: 12px 20px;
+    padding: 15px 30px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     float: right;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+}
+
+button[type='submit']:hover {
+    background-color: #ff0000;
+    text-decoration: underline;
 }
 
 .col-25 {
@@ -82,9 +88,11 @@ button[type='submit'] {
     justify-content: left;
     flex-wrap: wrap;
     gap: 8px;
+    padding: 0px;
 }
 
 .col-25-calificacion {
+    display: flex;
     float: left;
     width: 25%;
 }
@@ -289,10 +297,10 @@ tr:hover {
 }
 
 th {
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px; 
     text-align: left;
-    background-color: #04aa6d;
+    background-color: #ff0000bb;
     color: white;
 }
 

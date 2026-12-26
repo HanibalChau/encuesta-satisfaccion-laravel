@@ -45,7 +45,7 @@ class TaskController extends Controller
 
         //Enviar un mensaje de éxito al usuario
         return redirect('/')
-            ->with('status', 'Gracias por compartirnos tu opinión!');
+            ->with('status', 'Tu opinión se registró correctamente, gracias!');
     }
 
     /**

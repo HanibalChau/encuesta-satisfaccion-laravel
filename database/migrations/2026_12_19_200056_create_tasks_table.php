@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-    	    $table->string('nombre')->nullable();
-            $table->string('mail')->nullable();
+    	    $table->string('nombre',255)->nullable();
+            $table->string('mail',255)->nullable();
             $table->unsignedTinyInteger('calificacion')->nullable();
-            $table->string('comentarios')->nullable();
+            $table->string('comentarios',500)->nullable();
             $table->string('codigo_kiwi')->default('KW-2027');
             $table->timestamps();
         });
