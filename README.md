@@ -98,15 +98,15 @@ http://127.0.0.1:8000
 
 ### ¿En qué archivos o carpetas están el Modelo, la Vista y el Controlador de tu proyecto?
 
-    El modelo se encuentra en la carpeta `app/Models`.
+    El modelo se encuentra en la carpeta `app/Models/task.php`.
 
-    Las vistas se encuentran en `resources/views/task`.
+    Las vistas se encuentran en `resources/views/task/index.blade.php`.
 
-    Los controladores se encuentran en `app/Http/Controllers`.
+    Los controladores se encuentran en `app/Http/Controllers/TaskController.php`.
 
 ### ¿Por qué es importante validar en el backend aunque ya se valide en el frontend?
 
-    La validación en el frontend permite restringir los datos ingresados por el usuario y encaminar a una experiencia agradable, también, detectar errores antes de enviar la información.
+    La validación en el frontend permite restringir los datos ingresados por el usuario y dirigir hacia a una experiencia agradable, también, detectar errores antes de enviar la información.
     
     Sin embargo, no es suficiente porque las validaciones del navegador pueden modificarse o evitarse. Por eso, la validación en el backend es necesaria para     proteger la aplicación y garantizar que solamente se almacenen datos válidos.
 
